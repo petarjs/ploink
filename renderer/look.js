@@ -172,9 +172,10 @@ const FACE = {
   clay: (c) => `radial-gradient(55% 45% at 38% 30%, rgba(255,255,255,.5), transparent 70%), ${c}`,
   membrane: (c) => `radial-gradient(circle at 50% 55%, color-mix(in srgb, ${c} 70%, white), color-mix(in srgb, ${c} 40%, #061014))`,
   sewn: (c) => `radial-gradient(circle at 40% 40%, #2b211a 0 6%, transparent 7%), radial-gradient(circle at 60% 40%, #2b211a 0 6%, transparent 7%), radial-gradient(circle at 40% 60%, #2b211a 0 6%, transparent 7%), radial-gradient(circle at 60% 60%, #2b211a 0 6%, transparent 7%), ${c}`,
+  latte: (c) => `radial-gradient(circle closest-side, #fbf3e6 0 44%, #c79358 58%, #5d331a 74%, ${c} 79%, color-mix(in srgb, ${c} 75%, black))`,
   duck: (c) => `radial-gradient(circle at 38% 36%, #1b1b1b 0 5%, transparent 6%), radial-gradient(circle at 62% 36%, #1b1b1b 0 5%, transparent 6%), radial-gradient(18% 10% at 50% 52%, #ff8c42 98%, transparent), radial-gradient(70% 60% at 50% 0%, rgba(255,255,255,.3), transparent 70%), ${c}`,
 };
-const RING = { steel: '#6f727b', black: '#2a2c31', brass: '#c9a23e', chrome: '#d9dce1', neon: 'var(--pv-vfd)', outline: '#111111', bevel: '#c0c0c0', dimple: 'rgba(0,0,0,.12)' };
+const RING = { steel: '#6f727b', black: '#2a2c31', brass: '#c9a23e', chrome: '#d9dce1', neon: 'var(--pv-vfd)', outline: '#111111', bevel: '#c0c0c0', dimple: 'rgba(0,0,0,.12)', saucer: '#efe6d7' };
 
 /** Colours and gradients a picker tile needs to sketch a pack. */
 export function previewVars(pack, sample = '#e5484d') {

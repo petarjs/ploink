@@ -1217,6 +1217,15 @@ function headline(e) {
 const isDeploy = (e) => !e.kind || e.kind === 'deploy';
 const titleCase = (s) => String(s).toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
+// docket log: a café loyalty card. Every shipped deploy stamps a bean; the tenth is on the house.
+function loyaltyCard(events) {
+  const shipped = events.filter((e) => isDeploy(e) && e.type === 'succeeded' && !e.dryRun).length;
+  const stamped = shipped && shipped % 10 === 0 ? 10 : shipped % 10;
+  return h('div', { class: 'loyalty' },
+    h('div', { class: 'loyalty-head' }, h('b', {}, 'LOYALTY CARD'), h('span', {}, stamped === 10 ? 'THE NEXT ONE IS ON US' : `${10 - stamped} MORE TO A FREE ONE`)),
+    h('div', { class: 'loyalty-beans', title: `${shipped} shipped` }, Array.from({ length: 10 }, (_, i) => h('i', { class: i < stamped ? 'on' : '' }))));
+}
+
 function renderLog() {
   if (!LOG.built) return;
   for (const b of LOG.filters) b.classList.toggle('active', b.dataset.v === LOG.filter);
@@ -1229,6 +1238,7 @@ function renderLog() {
       h('div', {}, h('span', {}, `VOL. ${deploys}`), h('span', {}, new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()), h('span', {}, 'ONE HOLD'))));
   }
   out.push(h('div', { class: 'paper-head' }, style === 'window' ? [h('span', {}, 'Time'), h('span', {}), h('span', {}, 'Event')] : `PLOINK · ${S.projects.length} BAYS · ${new Date().toLocaleDateString()}`));
+  if (style === 'docket') out.push(loyaltyCard(LOG.items));
   if (!items.length) out.push(h('div', { class: 'paper-empty' }, LOG.items.length ? 'Nothing matches this filter.' : 'No activity yet. Hold a button.'));
   let day = '';
   for (const e of items.slice(0, 300)) {
