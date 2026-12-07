@@ -11,7 +11,7 @@ Click the LED ring button in the top bar to open **Button packs**. Click a pack 
 | Mission Control (the default), Quiet Office, Whitespace | Free, in this repo |
 | Arcade, Synthwave, Cockpit, 70s Hi-Fi, Santa's Workshop, Power Play | Ploink Pro, in the official build |
 | Sheet Happens, Root Access, Sublevel 9, Fresh Install, Bug Jar, Party Line, Hard Shadow, Boilerplate, Wetware, Under Construction, Thumbprint, Haberdashery, Stop Press, Rubber Ducking, Mercury Retrograde, Meniscus, Xenoglyph, Primitives | Ploink Pro 0.3.0, in the official build |
-| Daily Grind | Ploink Pro, in the next official build |
+| Daily Grind | Ploink Pro 0.4.0, in the official build |
 
 The pack format and every building block are MIT, like the rest of this repo. Anyone can make a pack.
 
