@@ -1044,6 +1044,178 @@ html[data-surface='light'] .log-filter.active { background: linear-gradient(180d
   --thumb-top: #45474e; --thumb-bot: #2f3035; --well: #0b0c0e; --well-top: #131417; --well-bot: #18191c; --lamp-off: #2d2f34; --scroll: #2a2b30;
 }
 
+/* ==========================================================================
+   Coffee building blocks: latte caps, saucer bezel, bean LEDs, a bean-strewn
+   panel, the docket log and bean effects (fx.js). The bean pictures are
+   inline SVG, so packs still carry no files.
+   ========================================================================== */
+:root {
+  --bean-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><mask id='c'><rect width='24' height='16' fill='white'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/></mask><ellipse cx='12' cy='8' rx='11.5' ry='7.6' mask='url(%23c)'/></svg>");
+  --bean-outline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><ellipse cx='12' cy='8' rx='10.6' ry='6.9' fill='none' stroke='black' stroke-width='1.5'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>");
+  --bean-tile-a: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><defs><radialGradient id='g1' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%23a8703f'/><stop offset='.55' stop-color='%236e4123'/><stop offset='1' stop-color='%233c2213'/></radialGradient> <g id='b1'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g1)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g><radialGradient id='g2' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%238a5530'/><stop offset='.55' stop-color='%234f2d18'/><stop offset='1' stop-color='%232a170c'/></radialGradient> <g id='b2'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g2)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g><radialGradient id='g3' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%23bb8350'/><stop offset='.55' stop-color='%2383502b'/><stop offset='1' stop-color='%234a2a16'/></radialGradient> <g id='b3'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g3)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g></defs><use href='%23b3' transform='translate(155 151) rotate(130) scale(1.32) translate(-12 -8)'/><use href='%23b2' transform='translate(185 41) rotate(65) scale(1.26) translate(-12 -8)'/><use href='%23b3' transform='translate(69 174) rotate(106) scale(1.35) translate(-12 -8)'/><use href='%23b3' transform='translate(168 90) rotate(197) scale(1.22) translate(-12 -8)'/><use href='%23b2' transform='translate(231 204) rotate(305) scale(1.31) translate(-12 -8)'/><use href='%23b2' transform='translate(84 93) rotate(270) scale(1.31) translate(-12 -8)'/><use href='%23b2' transform='translate(91 42) rotate(296) scale(1.20) translate(-12 -8)'/><use href='%23b2' transform='translate(182 188) rotate(314) scale(1.41) translate(-12 -8)'/><use href='%23b1' transform='translate(73 225) rotate(117) scale(1.35) translate(-12 -8)'/><use href='%23b3' transform='translate(43 126) rotate(22) scale(1.21) translate(-12 -8)'/><use href='%23b2' transform='translate(239 120) rotate(233) scale(1.39) translate(-12 -8)'/><use href='%23b3' transform='translate(137 39) rotate(161) scale(1.15) translate(-12 -8)'/><use href='%23b1' transform='translate(240 47) rotate(50) scale(1.40) translate(-12 -8)'/></svg>");
+  --bean-tile-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='370' height='370'><defs><radialGradient id='g1' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%23a8703f'/><stop offset='.55' stop-color='%236e4123'/><stop offset='1' stop-color='%233c2213'/></radialGradient> <g id='b1'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g1)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g><radialGradient id='g2' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%238a5530'/><stop offset='.55' stop-color='%234f2d18'/><stop offset='1' stop-color='%232a170c'/></radialGradient> <g id='b2'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g2)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g><radialGradient id='g3' cx='.34' cy='.3' r='.8'><stop offset='0' stop-color='%23bb8350'/><stop offset='.55' stop-color='%2383502b'/><stop offset='1' stop-color='%234a2a16'/></radialGradient> <g id='b3'><ellipse cx='12' cy='8' rx='11' ry='7.3' fill='url(%23g3)'/><path d='M2.6 8.9C6.5 5.4 9.6 11.2 12.6 7.8S18.4 5.6 21.4 7.3' fill='none' stroke='%231a0d06' stroke-width='1.6' stroke-linecap='round'/><path d='M3.4 9.9C7 6.9 9.8 12.2 12.9 9' fill='none' stroke='%23c58a5a' stroke-opacity='.35' stroke-width='.6' stroke-linecap='round'/></g></defs><use href='%23b2' transform='translate(228 288) rotate(31) scale(1.11) translate(-12 -8)'/><use href='%23b3' transform='translate(218 30) rotate(165) scale(1.25) translate(-12 -8)'/><use href='%23b1' transform='translate(45 200) rotate(292) scale(1.15) translate(-12 -8)'/><use href='%23b1' transform='translate(163 73) rotate(86) scale(1.03) translate(-12 -8)'/><use href='%23b1' transform='translate(325 129) rotate(278) scale(1.19) translate(-12 -8)'/><use href='%23b2' transform='translate(303 198) rotate(5) scale(1.30) translate(-12 -8)'/><use href='%23b3' transform='translate(45 321) rotate(29) scale(1.21) translate(-12 -8)'/><use href='%23b3' transform='translate(289 33) rotate(171) scale(1.33) translate(-12 -8)'/></svg>");
+}
+
+/* ---------- latte: a cup of coffee seen from above ----------
+   the rim is glazed in the cap colour; crema rings the foam the project icon floats in,
+   with rosetta latte art below it. Holding stirs it, and it keeps stirring while in flight. */
+html[data-cap='latte'] :is(.cap-face, .mini-face) {
+  background:
+    radial-gradient(circle closest-side, transparent 0 74%, rgba(30, 14, 6, 0.55) 75.5%, transparent 78%),
+    radial-gradient(circle closest-side, transparent 0 77%, color-mix(in srgb, var(--cap-hi) 55%, white) 79%, var(--cap) 86%, color-mix(in srgb, var(--cap) 75%, black) 100%),
+    radial-gradient(circle closest-side, #fbf3e6 0 44%, #ead2aa 52%, #c79358 58%, #93592c 66%, #5d331a 73%, #3d2010 77%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+html[data-cap='latte'] :is(.cap-face, .mini-face)::after {
+  /* latte art: a rosetta of stacked foam leaves, and crema streaks, kept inside the coffee */
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 0; mix-blend-mode: normal;
+  background:
+    radial-gradient(ellipse 30% 26% at 50% 86%, rgba(255, 248, 236, 0.95) 0 24%, transparent 30% 42%, rgba(255, 248, 236, 0.85) 48% 58%, transparent 64% 74%, rgba(255, 248, 236, 0.7) 80% 88%, transparent 94%),
+    radial-gradient(ellipse 9% 30% at 50% 70%, rgba(255, 248, 236, 0.8) 0 30%, transparent 70%),
+    conic-gradient(from 20deg, rgba(255, 238, 210, 0) 0 30deg, rgba(255, 238, 210, 0.16) 60deg, rgba(255, 238, 210, 0) 90deg 200deg, rgba(255, 238, 210, 0.14) 240deg, rgba(255, 238, 210, 0) 280deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 47%, #000 55% 68%, transparent 74%);
+  mask: radial-gradient(circle closest-side, transparent 0 47%, #000 55% 68%, transparent 74%);
+  transform: rotate(calc(var(--hold, 0) * 320deg));
+  transition: transform 0.9s var(--ease, ease);
+}
+html[data-cap='latte'] :is(.bay, .mini).is-holding :is(.cap-face, .mini-face)::after { transition: none; }
+html[data-cap='latte'] :is(.bay, .mini).is-running :is(.cap-face, .mini-face)::after { animation: stir 5s linear infinite; }
+@keyframes stir { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html[data-cap='latte'] :is(.bay, .mini).is-running :is(.cap-face, .mini-face)::after { animation: none; } }
+html[data-cap='latte'] :is(.cap-medal, .mini-medal) {
+  /* the foam */
+  background: radial-gradient(circle at 50% 42%, #fffdf8 0 52%, #f6e9d3 78%, #ecd3ab);
+  box-shadow: 0 0 0 2px rgba(246, 233, 211, 0.55), 0 0 9px 3px rgba(240, 214, 170, 0.55), inset 0 -2px 3px rgba(140, 90, 40, 0.18);
+}
+html[data-cap='latte'] :is(.cap-medal, .mini-medal) .mono { color: #5d331a; }
+html[data-cap='latte'] :is(.cap-side, .mini-side) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cap) 55%, black), var(--cap) 40%, color-mix(in srgb, var(--cap) 70%, white) 52%, var(--cap) 64%, color-mix(in srgb, var(--cap) 55%, black));
+}
+
+/* ---------- saucer: a porcelain saucer under the cap ---------- */
+html[data-bezel='saucer'] .bezel {
+  background: radial-gradient(circle closest-side, #d3c5b0 0 70%, #e8dccb 76%, #f8f1e6 84%, #ebe0cf 91%, #cdbea8 97%, #ab9a82 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 12px 20px -6px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+html[data-bezel='saucer'] .bezel::before {
+  /* the well the cup stands in */
+  background: radial-gradient(circle at 50% 40%, #f4ede2, #ddd1bf 72%, #cdbfaa);
+  box-shadow: inset 0 3px 8px rgba(90, 60, 30, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(150, 130, 105, 0.4);
+}
+html[data-bezel='saucer'] .bezel::after { background: radial-gradient(circle, rgba(255, 214, 160, 0.5), transparent 70%); }
+html[data-bezel='saucer'] .mini-core::before {
+  background: radial-gradient(circle at 50% 40%, #f4ede2, #d9ccb8 75%);
+  box-shadow: inset 0 2px 5px rgba(90, 60, 30, 0.4), 0 0 0 2px #f3ebde, 0 0 0 3px #b9a990, 0 2px 4px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- beans: every LED is a coffee bean ----------
+   off beans use --led-off; a charged bean roasts in led.palette (cycled) or the cap colour. */
+html[data-led='beans'] .led {
+  --bean: var(--led-1, var(--led, var(--cap)));
+  width: 12px; height: 8px; margin: -4px 0 0 -6px; border-radius: 50%;
+  box-shadow: inset 1px 1px 1px rgba(255, 236, 210, 0.18), inset -1px -1.5px 1.5px rgba(0, 0, 0, 0.45);
+}
+html[data-led='beans'] .led:nth-child(4n + 2) { --bean: var(--led-2, var(--led, var(--cap))); }
+html[data-led='beans'] .led:nth-child(4n + 3) { --bean: var(--led-3, var(--led, var(--cap))); }
+html[data-led='beans'] .led:nth-child(4n + 4) { --bean: var(--led-4, var(--led, var(--cap))); }
+html[data-led='beans'] .led::before, html[data-led='beans'] .led::after {
+  /* the crease, as an S: two shallow arcs */
+  content: ''; position: absolute; top: 30%; height: 36%; width: 42%; border-radius: 50%; border: 0 solid rgba(22, 10, 4, 0.72);
+}
+html[data-led='beans'] .led::before { left: 9%; border-top-width: 1.3px; top: 42%; }
+html[data-led='beans'] .led::after { right: 9%; border-bottom-width: 1.3px; top: 18%; }
+html[data-led='beans'] .led:nth-child(odd) { scale: 1 -1; }
+html[data-led='beans'] .led.charge { background: var(--bean); box-shadow: inset 1px 1px 1px rgba(255, 246, 230, 0.45), 0 0 5px var(--bean), 0 0 12px color-mix(in srgb, var(--bean) 55%, transparent); }
+html[data-led='beans'] .mini .led { width: 8px; height: 5.4px; margin: -2.7px 0 0 -4px; transform: rotate(calc(var(--i) * 22.5deg)) translateY(calc(var(--cs) / -2 - 11px)); }
+html[data-led='beans'] .mini .led::before { border-top-width: 1px; }
+html[data-led='beans'] .mini .led::after { border-bottom-width: 1px; }
+
+/* ---------- beans panel: a counter strewn with roasted beans; the screws are beans too ---------- */
+html[data-panel='beans'] .chassis {
+  background:
+    var(--bean-tile-a) 0 0 / 260px 260px,
+    var(--bean-tile-b) 120px 80px / 370px 370px,
+    radial-gradient(120% 95% at 50% 30%, transparent 35%, rgba(0, 0, 0, 0.5)),
+    linear-gradient(180deg, var(--chassis-top, #22150d), var(--chassis-bot, #140c07));
+}
+html[data-panel='beans'] .bay { box-shadow: inset 0 1px 0 rgba(255, 236, 210, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 24px 44px -16px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.5); }
+html[data-panel='beans'] :is(.bay, .plate) .screw {
+  width: 13px; height: 9px; border-radius: 50%; rotate: var(--rot, 30deg);
+  background: radial-gradient(circle at 34% 30%, #a8703f, #6e4123 55%, #3c2213);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+html[data-panel='beans'] :is(.bay, .plate) .screw::after {
+  left: 12%; right: 12%; top: 32%; height: 36%; margin: 0; border-radius: 50%; background: none;
+  border-top: 1.3px solid rgba(26, 12, 5, 0.85); box-shadow: none; transform: none; animation: none;
+}
+html[data-panel='beans'] .plate .screw { width: 11px; height: 7.5px; }
+html[data-panel='beans'] .plate .screw.a { margin-top: -3.75px; }
+html[data-panel='beans'] .plate .screw.b { margin-top: -3.75px; --rot: 150deg; }
+/* the launch bar's plate gets a few beans too */
+html[data-panel='beans'] body:not(.edge-notch):not(.cockpit) .plate {
+  background:
+    var(--bean-tile-a) 30px 10px / 200px 200px,
+    linear-gradient(180deg, color-mix(in srgb, var(--bay-top, #2a2b30) 82%, transparent), color-mix(in srgb, var(--bay-bot, #18191c) 88%, transparent)),
+    linear-gradient(180deg, var(--bay-top, #2a2b30), var(--bay-bot, #18191c));
+}
+html[data-panel='beans'] body.cockpit:not(.edge-notch) .plate {
+  background:
+    radial-gradient(120% 160% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bay-top, #2e2f35) 80%, transparent), color-mix(in srgb, var(--bay-bot, #17181b) 90%, transparent)),
+    var(--bean-tile-a) 0 0 / 230px 230px,
+    var(--bean-tile-b) 90px 40px / 330px 330px,
+    linear-gradient(180deg, var(--bay-top, #2e2f35), var(--bay-bot, #17181b));
+}
+
+/* ---------- docket: a café order ticket with a loyalty card; every mark is a bean ---------- */
+html[data-log='docket'] .flightlog {
+  --log-paper: #f6eedf;
+  --log-texture: var(--noise), linear-gradient(180deg, rgba(90, 50, 20, 0.14), transparent 20px);
+  --log-ink: #3a2516; --log-strong: #24150b; --log-sub: #866a52; --log-faint: #8b6a4c; --log-time: #9a7a5c; --log-head: #5b3a24;
+  --log-rule: #d8c6a8; --log-rule-head: #b89c78;
+  --log-ok: #5b3a24; --log-bad: #b8432b; --log-bad-strong: #8e2f1c; --log-warn: #c58a2a; --log-info: #a88a6c;
+  --log-hover: rgba(91, 58, 36, 0.07); --log-scroll: rgba(91, 58, 36, 0.3);
+}
+html[data-log='docket'] .paper-head::before { content: 'ORDER TICKET'; display: block; margin-bottom: 5px; font-size: 13px; letter-spacing: 0.34em; color: #24150b; }
+html[data-log='docket'] .paper-head { position: relative; border-bottom: 0; padding-bottom: 18px; }
+html[data-log='docket'] .paper-head::after {
+  /* a row of beans under the header */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 9px;
+  background: #8a5530;
+  -webkit-mask: var(--bean-mask) 0 0 / 15px 9px space no-repeat;
+  mask: var(--bean-mask) 0 0 / 15px 9px space no-repeat;
+  opacity: 0.75;
+}
+html[data-log='docket'] .day::before, html[data-log='docket'] .day::after {
+  border: 0; height: 6px;
+  background: #b89c78;
+  -webkit-mask: var(--bean-mask) 0 0 / 10px 6px space no-repeat; mask: var(--bean-mask) 0 0 / 10px 6px space no-repeat;
+}
+html[data-log='docket'] .entry .mark { font-size: 0; display: grid; place-items: center; }
+html[data-log='docket'] .entry .mark::before {
+  content: ''; width: 14px; height: 9.5px; background: currentColor; rotate: -24deg;
+  -webkit-mask: var(--bean-mask) center / contain no-repeat; mask: var(--bean-mask) center / contain no-repeat;
+}
+html[data-log='docket'] .entry.info .mark::before, html[data-log='docket'] .entry:not(.ok, .bad, .warn) .mark::before {
+  -webkit-mask-image: var(--bean-outline); mask-image: var(--bean-outline);
+}
+html[data-log='docket'] .entry.bad .mark::before { rotate: 160deg; }
+html[data-log='docket'] .entry.bad .what::after { content: 'REMAKE'; margin-left: 8px; padding: 0 4px; border: 1.5px solid currentColor; border-radius: 3px; font: 700 8.5px/1.6 var(--mono); letter-spacing: 0.14em; display: inline-block; transform: rotate(-3deg); }
+.loyalty { margin: 6px 0 4px; padding: 8px 10px 9px; border: 1.5px dashed var(--log-rule-head); border-radius: 8px; background: rgba(255, 255, 255, 0.35); }
+.loyalty-head { display: flex; justify-content: space-between; gap: 8px; font-size: 9px; letter-spacing: 0.14em; color: var(--log-faint); }
+.loyalty-head b { color: var(--log-head); }
+.loyalty-beans { display: flex; justify-content: space-between; margin-top: 7px; }
+.loyalty-beans i {
+  width: 22px; height: 15px; background: color-mix(in srgb, var(--log-rule) 80%, transparent); rotate: -18deg;
+  -webkit-mask: var(--bean-outline) center / contain no-repeat; mask: var(--bean-outline) center / contain no-repeat;
+}
+.loyalty-beans i:nth-child(even) { rotate: 14deg; }
+.loyalty-beans i.on {
+  background: radial-gradient(circle at 35% 30%, #a8703f, #6e4123 55%, #3c2213);
+  -webkit-mask-image: var(--bean-mask); mask-image: var(--bean-mask);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25));
+}
+
 /* ---------- top bar tooltips ---------- */
 .topbar [data-tip] { position: relative; }
 .topbar [data-tip]::after {

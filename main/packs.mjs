@@ -11,15 +11,15 @@ export const DEFAULT_PACK_ID = 'dev.ploink.mission-control';
 const OFFICIAL_PREFIX = 'dev.ploink.';
 
 export const BLOCKS = {
-  material: ['gloss', 'concave', 'matte', 'glass', 'metal', 'puck', 'ornament', 'flat', 'droplet', 'clay', 'membrane', 'sewn', 'duck'],
+  material: ['gloss', 'concave', 'matte', 'glass', 'metal', 'puck', 'ornament', 'flat', 'droplet', 'clay', 'membrane', 'sewn', 'duck', 'latte'],
   shape: ['round', 'square', 'sphere', 'cube', 'cylinder', 'cone', 'torus', 'icosahedron'],
-  bezel: ['steel', 'black', 'brass', 'chrome', 'neon', 'outline', 'bevel', 'dimple'],
-  led: ['dots', 'segments', 'comet', 'bulbs', 'gauge', 'arc', 'orbit'],
+  bezel: ['steel', 'black', 'brass', 'chrome', 'neon', 'outline', 'bevel', 'dimple', 'saucer'],
+  led: ['dots', 'segments', 'comet', 'bulbs', 'gauge', 'arc', 'orbit', 'beans'],
   readout: ['vfd', 'seven-seg', 'dot-matrix', 'backlit', 'terminal', 'frosted', 'marquee', 'glyph', 'crt'],
-  panel: ['plain', 'wood', 'grid', 'scanlines', 'rink', 'frost', 'hazard', 'cells', 'aurora', 'hud', 'starfield', 'window', 'studio', 'linen', 'tiles'],
-  log: ['receipt', 'terminal', 'ledger', 'parchment', 'jcard', 'scoresheet', 'worksheet', 'frosted', 'card', 'dispatch', 'hud', 'minimal', 'guestbook', 'window', 'clay', 'membrane', 'scene', 'dossier', 'sampler', 'pinboard', 'newspaper', 'slips', 'mirror', 'tarot'],
+  panel: ['plain', 'wood', 'grid', 'scanlines', 'rink', 'frost', 'hazard', 'cells', 'aurora', 'hud', 'starfield', 'window', 'studio', 'linen', 'tiles', 'beans'],
+  log: ['receipt', 'terminal', 'ledger', 'parchment', 'jcard', 'scoresheet', 'worksheet', 'frosted', 'card', 'dispatch', 'hud', 'minimal', 'guestbook', 'window', 'clay', 'membrane', 'scene', 'dossier', 'sampler', 'pinboard', 'newspaper', 'slips', 'mirror', 'tarot', 'docket'],
   surface: ['dark', 'light'],
-  effect: ['confetti', 'pixels', 'sweep', 'flash', 'snow', 'goal', 'runway', 'fizzle', 'ignite', 'rain', 'steam', 'glitch', 'dialogs', 'spores', 'fireflies', 'bubbles', 'none'],
+  effect: ['confetti', 'pixels', 'sweep', 'flash', 'snow', 'goal', 'runway', 'fizzle', 'ignite', 'rain', 'steam', 'glitch', 'dialogs', 'spores', 'fireflies', 'bubbles', 'beans', 'none'],
   wave: ['sine', 'square', 'sawtooth', 'triangle'],
   filter: ['lowpass', 'highpass', 'bandpass'],
 };

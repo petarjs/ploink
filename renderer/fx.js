@@ -171,6 +171,45 @@ function loop() {
       g.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       g.fill();
       g.shadowBlur = 0;
+    } else if (p.kind === 'bean') {
+      // a roasted coffee bean that tumbles: an oval with its crease and a little shine
+      g.globalCompositeOperation = 'source-over';
+      p.rot += p.vr;
+      p.flip += p.vf;
+      g.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1;
+      g.save();
+      g.translate(p.x, p.y);
+      g.rotate(p.rot);
+      const s = p.size;
+      const flat = Math.cos(p.flip);
+      g.scale(1, Math.max(0.25, Math.abs(flat)));
+      g.fillStyle = p.color;
+      g.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      g.shadowBlur = 4;
+      g.shadowOffsetY = 2;
+      g.beginPath();
+      g.ellipse(0, 0, s * 0.5, s * 0.34, 0, 0, Math.PI * 2);
+      g.fill();
+      g.shadowColor = 'transparent';
+      // a warm rim so dark beans still read on a dark console
+      g.strokeStyle = 'rgba(255, 214, 160, 0.45)';
+      g.lineWidth = 1;
+      g.stroke();
+      if (flat > 0) {
+        // the flat side, with the crease, faces us half the time
+        g.strokeStyle = 'rgba(20, 9, 3, 0.75)';
+        g.lineWidth = Math.max(1, s * 0.08);
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(-s * 0.4, s * 0.05);
+        g.bezierCurveTo(-s * 0.14, -s * 0.16, s * 0.08, s * 0.2, s * 0.4, -s * 0.04);
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(255, 236, 210, 0.22)';
+      g.beginPath();
+      g.ellipse(-s * 0.16, -s * 0.15, s * 0.17, s * 0.08, -0.3, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
     } else {
       // confetti
       g.globalCompositeOperation = 'source-over';
@@ -436,6 +475,31 @@ export function bubbles(x, y, palette, count = 28) {
   kick();
 }
 
+// roasted coffee beans: a burst that tumbles up and rains back down; on a failure they spill
+const ROAST = ['#6f4126', '#4a2a17', '#8a5530', '#a8703f', '#3b2213'];
+export function beans(x, y, palette, { count, size = 1, spill = false } = {}) {
+  if (reduce) return;
+  const colors = palette?.length ? palette : ROAST;
+  const n = count ?? (spill ? 26 : 70);
+  for (let i = 0; i < n; i++) {
+    const a = spill ? rand(-Math.PI * 0.65, -Math.PI * 0.35) : rand(-Math.PI * 0.9, -Math.PI * 0.1);
+    const s = spill ? rand(1, 4) : rand(5, 13);
+    parts.push({
+      kind: 'bean', x: x + (spill ? rand(-34, 34) : rand(-12, 12)), y: y + (spill ? rand(10, 40) : 0),
+      vx: Math.cos(a) * s + (spill ? rand(-2.2, 2.2) : 0), vy: Math.sin(a) * s,
+      drag: 0.97, grav: spill ? 0.42 : 0.36, size: rand(11, 17) * size, life: rand(spill ? 60 : 100, spill ? 100 : 160), t: spill ? -i : 0,
+      rot: rand(0, Math.PI * 2), vr: rand(-0.18, 0.18), flip: rand(0, Math.PI * 2), vf: rand(0.04, 0.14),
+      color: colors[(Math.random() * colors.length) | 0],
+    });
+  }
+  if (spill) shockwave(x, y, 'rgba(255, 110, 80, 0.8)', { r0: 60, r1: 130, life: 24, w: 4, alpha: 0.7 });
+  else {
+    shockwave(x, y, 'rgba(240, 212, 168, 0.9)', { r0: 60, r1: 240 * size, life: 46, w: 4, alpha: 0.7 });
+    shockwave(x, y, 'rgba(255, 246, 232, 0.6)', { r0: 62, r1: 150 * size, life: 24, w: 2, alpha: 0.5 });
+  }
+  kick();
+}
+
 // ---------------------------------------------------------------- dispatch by pack
 let packEffects = {};
 export function setEffects(effects) { packEffects = effects && typeof effects === 'object' ? effects : {}; }
@@ -467,6 +531,7 @@ export function celebrate(event, x, y, accent, { radius = 62, text = '', label =
     case 'spores': return spores(x, y, pal, e.count);
     case 'fireflies': return fireflies(x, y, pal, e.count);
     case 'bubbles': return bubbles(x, y, pal, e.count);
+    case 'beans': return beans(x, y, pal, { count: e.count, size, spill: event === 'fail' });
     default: return event === 'fail' ? fizzle(x, y) : confetti(x, y, accent);
   }
 }

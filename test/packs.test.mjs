@@ -256,3 +256,36 @@ test('quips: known events, plain text up to 60 characters, optional days, hours 
   assert.equal(warnings.length, 2, 'unknown event and a non-object');
   assert.equal(validatePack({ ...base, quips: 'hi' }).pack.quips, undefined);
 });
+
+test('coffee building blocks are accepted by name', () => {
+  const { pack, warnings } = validatePack({
+    ...base,
+    cap: { material: 'latte' }, bezel: { style: 'saucer' }, led: { style: 'beans', palette: ['#d98a3e', '#e8a050'] },
+    panel: { style: 'beans' }, log: { style: 'docket' },
+    effects: { success: { kind: 'beans', count: 80, size: 1.2 }, fail: { kind: 'beans' } },
+  });
+  assert.deepEqual(warnings, []);
+  assert.equal(pack.cap.material, 'latte');
+  assert.equal(pack.bezel.style, 'saucer');
+  assert.equal(pack.led.style, 'beans');
+  assert.deepEqual(pack.led.palette, ['#d98a3e', '#e8a050']);
+  assert.equal(pack.panel.style, 'beans');
+  assert.equal(pack.log.style, 'docket');
+  assert.deepEqual(pack.effects.success, { kind: 'beans', count: 80, size: 1.2 });
+  assert.equal(pack.effects.fail.kind, 'beans');
+});
+
+test('the coffee blocks are drawn, dispatched and documented', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'renderer/packs.css'), 'utf8');
+  const fx = fs.readFileSync(path.join(ROOT, 'renderer/fx.js'), 'utf8');
+  const docs = fs.readFileSync(path.join(ROOT, 'docs/packs.md'), 'utf8');
+  for (const [attr, value] of [['cap', 'latte'], ['bezel', 'saucer'], ['led', 'beans'], ['panel', 'beans'], ['log', 'docket']]) {
+    assert.ok(css.includes(`html[data-${attr}='${value}']`), `packs.css draws ${attr} ${value}`);
+    assert.ok(docs.includes(`\`${value}\``), `docs/packs.md names ${value}`);
+  }
+  assert.match(fx, /case 'beans': return beans\(/, 'fx.js plays the beans effect');
+  // the bean pictures are inline SVG: no files, no web addresses besides the SVG namespace
+  const urls = css.match(/url\("[^"]*"\)/g).filter((u) => u.includes('bean') || u.includes('ellipse'));
+  assert.ok(urls.length >= 4);
+  for (const u of urls) assert.ok(u.startsWith('url("data:image/svg+xml;utf8,'), 'bean art is an inline data URI');
+});
