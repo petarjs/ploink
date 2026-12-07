@@ -217,13 +217,34 @@ body.edge-right:not(.shown) .mini { --dx: 26px; }
 .mini-medal .mono { font: 800 calc(var(--cs) * var(--icon-scale, 0.5) * 0.38) / 1 var(--sans); color: color-mix(in srgb, var(--cap) 75%, black); }
 .mini[data-tone='light'] .mini-medal { background: radial-gradient(circle at 50% 30%, #2b2c31, #1a1b1f 75%); }
 .mini[data-tone='light'] .mini-medal .mono { color: var(--cap); }
+/* the number key that fires this button, drawn as a small keycap. It keeps its own colours
+   (a light key on dark packs, a dark key on light packs) so a pack's text colour can't hide it. */
 .mini-key {
-  position: absolute; right: 1px; bottom: 1px;
-  font: 700 8.5px/1 var(--mono); color: var(--muted);
-  padding: 2px 3px; border-radius: 4px; background: rgba(0, 0, 0, 0.55);
-  opacity: 0; transition: opacity 0.2s;
+  --kk: clamp(17px, calc(var(--cs) * 0.34), 26px);
+  position: absolute; right: -4px; top: -1px; z-index: 5;
+  min-width: var(--kk); height: var(--kk); padding: 0 3px;
+  display: grid; place-items: center;
+  font: 800 calc(var(--kk) * 0.62)/1 var(--sans); font-variant-numeric: tabular-nums;
+  color: #141518;
+  background: linear-gradient(180deg, #ffffff, #dedcd5);
+  border-radius: calc(var(--kk) * 0.28);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 2px 0 1px #6f6d66, 0 4px 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0; transform: translateY(-3px) scale(0.85);
+  transition: opacity 0.18s, transform 0.3s var(--spring), background 0.15s, color 0.15s;
 }
-body.keyboard .mini-key { opacity: 1; }
+body:not(.cockpit) .mini-key { top: 3px; right: -1px; }
+body.keyboard .mini-key { opacity: 1; transform: none; }
+/* the key you are holding lights up */
+body.keyboard .mini.is-holding .mini-key {
+  color: #fff; background: linear-gradient(180deg, #ff8a45, var(--brand));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 1px 0 1px #9a3c0b, 0 0 14px rgba(255, 107, 28, 0.75);
+  transform: translateY(1px);
+}
+html[data-surface='light'] .mini-key {
+  color: #fff; background: linear-gradient(180deg, #3a3b40, #18191c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.7), 0 2px 0 1px #000, 0 4px 8px rgba(0, 0, 0, 0.3);
+}
 /* the command a press runs, shown when a project has more than one */
 .mini-cmd {
   position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 4;
